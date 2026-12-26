@@ -17,4 +17,4 @@
 
 ### Upgrade
 
-- Initial dataset version 1 requires Aides 0.8.3 or later. Keep the original dataset when updating. Review the selected Area, document grants and disconnected sources before enabling new operations.
+- The initial dataset uses version 1. Keep the original dataset when updating. Review the selected Area, document grants and disconnected sources before enabling new operations.
