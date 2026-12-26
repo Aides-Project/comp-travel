@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "travel",
+  "name": "Travel",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Organize itineraries, reservations, travel documents and packing lists.",
+  "license": "MIT",
+  "keywords": [
+    "Travel",
+    "flight",
+    "hotel",
+    "booking",
+    "transfers",
+    "packing",
+    "旅行",
+    "行程",
+    "航班",
+    "酒店",
+    "预订",
+    "换乘",
+    "行李"
+  ],
+  "connectors": [
+    {
+      "id": "itinerary",
+      "name": "Local travel plans",
+      "entry": "connector/itinerary.json"
+    },
+    {
+      "id": "aeroapi",
+      "name": "FlightAware AeroAPI",
+      "entry": "connector/aeroapi.json"
+    },
+    {
+      "id": "gtfs",
+      "name": "Transit schedules and updates",
+      "entry": "connector/gtfs.json"
+    }
+  ],
+  "skills": [
+    {
+      "id": "travel",
+      "name": "Review a trip",
+      "entry": "skills/travel/SKILL.md",
+      "requires": [
+        "connector:itinerary"
+      ],
+      "aliases": [
+        "整理行程",
+        "核对行程冲突"
+      ],
+      "examples": [
+        "Check my Tokyo trip for conflicts.",
+        "整理东京行程，标出还缺哪些信息。"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "itinerary",
+      "name": "Itinerary",
+      "entry": "views/itinerary.json",
+      "requires": [
+        "connector:itinerary"
+      ]
+    },
+    {
+      "id": "aeroapi",
+      "name": "Flight status",
+      "entry": "views/aeroapi.json",
+      "requires": [
+        "connector:aeroapi"
+      ]
+    },
+    {
+      "id": "gtfs",
+      "name": "Transit departures",
+      "entry": "views/gtfs.json",
+      "requires": [
+        "connector:gtfs"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "departure",
+      "name": "Next departure",
+      "entry": "widgets/departure.json",
+      "requires": [
+        "connector:itinerary"
+      ]
+    }
+  ]
+}
