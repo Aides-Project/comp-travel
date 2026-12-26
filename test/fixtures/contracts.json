@@ -599,5 +599,61 @@
       ],
       "raw": "forbidden"
     }
+  },
+  {
+    "connector": "gtfs",
+    "operation": "departures",
+    "caller": "view",
+    "input": {
+      "stop": "S",
+      "serviceDay": "20270201",
+      "from": "25:00"
+    },
+    "output": {
+      "summary": [
+        {
+          "source": "MassDOT · MBTA GTFS",
+          "status": "ok",
+          "stop": "S",
+          "route": "R",
+          "day": "20270201",
+          "updates": "fresh",
+          "alerts": "offline"
+        }
+      ],
+      "items": [
+        {
+          "trip": "T",
+          "destination": "Example end",
+          "scheduled": "2027-02-02T01:00:00-05:00",
+          "state": "delayed",
+          "delay": 65
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gtfs",
+    "operation": "departures",
+    "caller": "agent",
+    "input": {
+      "stop": "S",
+      "serviceDay": "20270201",
+      "from": "25:00"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gtfs",
+    "operation": "departures",
+    "caller": "view",
+    "input": {
+      "stop": "S",
+      "serviceDay": "20270201",
+      "from": "25:00",
+      "url": "https://invalid.invalid/"
+    },
+    "expect": "deny"
   }
 ]

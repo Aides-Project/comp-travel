@@ -31,6 +31,11 @@
       "id": "aeroapi",
       "name": "FlightAware AeroAPI",
       "entry": "connector/aeroapi.json"
+    },
+    {
+      "id": "gtfs",
+      "name": "Transit schedules and updates",
+      "entry": "connector/gtfs.json"
     }
   ],
   "skills": [
@@ -66,6 +71,14 @@
       "entry": "views/aeroapi.json",
       "requires": [
         "connector:aeroapi"
+      ]
+    },
+    {
+      "id": "gtfs",
+      "name": "Transit departures",
+      "entry": "views/gtfs.json",
+      "requires": [
+        "connector:gtfs"
       ]
     }
   ],
