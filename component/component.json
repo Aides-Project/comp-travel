@@ -26,6 +26,11 @@
       "id": "itinerary",
       "name": "Local travel plans",
       "entry": "connector/itinerary.json"
+    },
+    {
+      "id": "aeroapi",
+      "name": "FlightAware AeroAPI",
+      "entry": "connector/aeroapi.json"
     }
   ],
   "skills": [
@@ -53,6 +58,14 @@
       "entry": "views/itinerary.json",
       "requires": [
         "connector:itinerary"
+      ]
+    },
+    {
+      "id": "aeroapi",
+      "name": "Flight status",
+      "entry": "views/aeroapi.json",
+      "requires": [
+        "connector:aeroapi"
       ]
     }
   ],

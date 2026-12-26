@@ -1,0 +1,76 @@
+{
+  "connections": [{"id": "aeroapi", "origin": "https://aeroapi.flightaware.com"}],
+  "operations": [
+    {
+      "id": "status",
+      "name": "Review one metered flight lookup",
+      "description": "Show the current status of one operating flight from FlightAware AeroAPI. Each approval authorizes one potentially billable page.",
+      "connection": "aeroapi",
+      "availability": ["view"],
+      "effects": ["read", "outbound"],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {"id": "aeroapi"}
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["flight", "airport", "day", "zone", "time", "acceptCharge"],
+        "properties": {
+          "flight": {"type": "string", "minLength": 3, "maxLength": 7},
+          "airport": {"type": "string", "minLength": 3, "maxLength": 3},
+          "day": {"type": "string", "format": "date"},
+          "zone": {"type": "string", "minLength": 3, "maxLength": 80},
+          "time": {"type": "string", "maxLength": 5},
+          "acceptCharge": {"type": "boolean", "enum": [true]}
+        }
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["summary", "items"],
+        "properties": {
+          "summary": {
+            "type": "array", "minItems": 1, "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["outcome", "source", "checkedAt"],
+              "properties": {
+                "outcome": {"type": "string", "enum": ["ok", "empty", "ambiguous", "partial", "restricted", "rateLimited", "unavailable", "outOfRange", "checkZone"]},
+                "source": {"type": "string", "maxLength": 100},
+                "checkedAt": {"type": "string", "format": "date-time"},
+                "retryAfter": {"type": "integer", "minimum": 0}
+              }
+            }
+          },
+          "items": {
+            "type": "array", "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["flight", "airport", "scheduledOut"],
+              "properties": {
+                "flight": {"type": "string", "maxLength": 7},
+                "airport": {"type": "string", "maxLength": 3},
+                "destination": {"type": "string", "maxLength": 3},
+                "flightStatus": {"type": "string", "maxLength": 128},
+                "cancelled": {"type": "boolean"},
+                "diverted": {"type": "boolean"},
+                "scheduledOut": {"type": "string", "format": "date-time"},
+                "estimatedOut": {"type": "string", "format": "date-time"},
+                "actualOut": {"type": "string", "format": "date-time"},
+                "scheduledIn": {"type": "string", "format": "date-time"},
+                "estimatedIn": {"type": "string", "format": "date-time"},
+                "actualIn": {"type": "string", "format": "date-time"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

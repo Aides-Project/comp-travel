@@ -385,5 +385,219 @@
       "message": "",
       "asOf": "2027-01-01T00:00:00Z"
     }
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "output": {
+      "summary": [
+        {
+          "outcome": "ok",
+          "source": "Contains AeroAPI data © FlightAware LLC 2026",
+          "checkedAt": "2026-12-26T01:00:00Z"
+        }
+      ],
+      "items": [
+        {
+          "flight": "JL123",
+          "airport": "HND",
+          "scheduledOut": "2026-12-26T01:30:00Z",
+          "flightStatus": "Scheduled"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "agent",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "widget",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "automation",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "script",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true,
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true,
+      "booking": "synthetic"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny",
+    "output": {
+      "summary": [
+        {
+          "outcome": "ok",
+          "source": "Contains AeroAPI data © FlightAware LLC 2026",
+          "checkedAt": "2026-12-26T01:00:00Z"
+        }
+      ],
+      "items": [
+        {
+          "flight": "JL123",
+          "airport": "HND",
+          "scheduledOut": "2026-12-26T01:30:00Z",
+          "flightStatus": "Scheduled"
+        },
+        {
+          "flight": "JL123",
+          "airport": "HND",
+          "scheduledOut": "2026-12-26T01:30:00Z",
+          "flightStatus": "Scheduled"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny",
+    "output": {
+      "summary": [
+        {
+          "outcome": "ok",
+          "source": "Contains AeroAPI data © FlightAware LLC 2026",
+          "checkedAt": "2026-12-26T01:00:00Z"
+        }
+      ],
+      "items": [
+        {
+          "flight": "JL123",
+          "airport": "HND",
+          "scheduledOut": "2026-12-26T01:30:00Z",
+          "flightStatus": "Scheduled"
+        }
+      ],
+      "raw": "forbidden"
+    }
   }
 ]
