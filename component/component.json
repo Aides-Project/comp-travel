@@ -45,5 +45,25 @@
         "整理东京行程，标出还缺哪些信息。"
       ]
     }
+  ],
+  "views": [
+    {
+      "id": "itinerary",
+      "name": "Itinerary",
+      "entry": "views/itinerary.json",
+      "requires": [
+        "connector:itinerary"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "departure",
+      "name": "Next departure",
+      "entry": "widgets/departure.json",
+      "requires": [
+        "connector:itinerary"
+      ]
+    }
   ]
 }

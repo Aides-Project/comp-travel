@@ -61,3 +61,69 @@ test('bounded results do not claim a partial scan is complete', () => {
   const later=run(many.slice(0,210),{query:'Tokyo',offset:page.next})
   assert.equal(later.conflicts,209)
 })
+
+import page from '../component/views/itinerary.json' with {type:'json'}
+import widget from '../component/widgets/departure.json' with {type:'json'}
+import local from '../component/connector/itinerary.json' with {type:'json'}
+import {spawnSync} from 'node:child_process'
+
+test('native writes use the observed dataset and row version, no model or automatic mutations', () => {
+  assert.equal(widget.target,'itinerary')
+  assert.deepEqual(widget.dataSources.map(r=>r.operation),['next'])
+  assert.equal(widget.actions,undefined)
+  assert.deepEqual(page.chat,[{mode:'entry'}])
+  assert.deepEqual(local.operations.filter(op=>op.availability.includes('agent')).map(op=>op.id),['review'])
+  for (const op of local.operations) {
+    assert(!op.effects.includes('outbound'))
+    assert(!op.availability.includes('automation'))
+    if (!op.effects.includes('read')) assert.deepEqual(op.availability,['view'])
+  }
+  for (const {id,input} of page.actions) {
+    assert.equal(input.revision, id.endsWith('trip') ? '$data.trips.revision' : '$data.items.revision')
+    const row = input.records?.[0] || input
+    if (id.startsWith('save')) {
+      assert.equal(row.id,'$new.id')
+      assert.equal(row.version,undefined)
+    } else {
+      assert.equal(row.id,'$row.id')
+      assert.equal(row.version,'$row.version')
+    }
+    if (id==='edititem') {
+      assert.equal(row.kind,'$row.kind')
+      assert.equal(row.trip,'$row.trip')
+    }
+  }
+})
+
+test('static translated pages share usable labels and keep sensitive fields out of the dashboard', () => {
+  const load=locale=>JSON.parse(readFileSync(new URL('../component/locales/'+locale+'.json',import.meta.url),'utf8'))
+  const en=load('en'), zh=load('zh-Hans')
+  assert.deepEqual(Object.keys(en).sort(),Object.keys(zh).sort())
+  for (const match of JSON.stringify([page,widget]).matchAll(/@l10n:([\w.-]+)/g)) {
+    assert(en[match[1]] && zh[match[1]])
+  }
+  assert.doesNotMatch(JSON.stringify(widget.layout.flatMap(control=>control.fields)),/"(code|file|source|booking|idNumber)"/)
+  assert(!page.layout.some(r=>r.reference))
+})
+
+// Run the installed workspace runner explicitly in a disposable local test.
+// The portable Node suite never relies on a host binary bundled with the package.
+if (process.env.AIDES_COMPONENT_RUNNER) {
+  test('QuickJS projection and broker reads match the Node fixtures',()=>{
+    const source=readFileSync(new URL('../component/connector/scripts/itinerary.js',import.meta.url),'utf8')
+    for(const input of [{mode:'timeline'},{mode:'next'},{query:'Tokyo'}]) {
+      const context={now:'2027-01-01T18:50:00Z',locale:'en'}
+      const items=[home,outward,rail]
+      const stdin=[{source,input,context},{items:trips,revision:2,total:2},{items,revision:2,total:items.length}]
+      const result=spawnSync(process.env.AIDES_COMPONENT_RUNNER,[],{
+        input:stdin.map(x=>JSON.stringify(x)).join('\n')+'\n',encoding:'utf8',timeout:5000
+      })
+      assert.equal(result.status,0,result.stderr)
+      const lines=result.stdout.trim().split('\n')
+      assert.equal(lines.length,3)
+      assert.deepEqual(lines.slice(0,2).map(line=>JSON.parse(line.slice(1)).id),['trips','items'])
+      assert.equal(lines[2][0],'=')
+      assert.deepEqual(JSON.parse(lines[2].slice(1)),run(items,input))
+    }
+  })
+}
