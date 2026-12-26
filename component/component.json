@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "travel",
+  "name": "travel",
+  "version": "1.0.0",
+  "minAidesVersion": "0.5.0",
+  "description": "Organize itineraries, reservations, travel documents and packing lists.",
+  "license": "MIT",
+  "skills": [
+    {
+      "id": "example",
+      "name": "Edit prose",
+      "entry": "skills/example/SKILL.md"
+    }
+  ]
+}
