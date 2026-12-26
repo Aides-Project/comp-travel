@@ -1,0 +1,389 @@
+[
+  {
+    "connector": "itinerary",
+    "operation": "trips",
+    "caller": "view",
+    "input": {
+      "limit": 200
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "trips",
+    "caller": "script",
+    "input": {
+      "limit": 200
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "trips",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "trips",
+    "caller": "view",
+    "input": {
+      "limit": 501
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "items",
+    "caller": "view",
+    "input": {
+      "limit": 200
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "items",
+    "caller": "script",
+    "input": {
+      "limit": 200
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "items",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "items",
+    "caller": "view",
+    "input": {
+      "limit": 501
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "savetrip",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "title": "Tokyo",
+          "archived": false
+        }
+      ]
+    },
+    "expect": "accept",
+    "output": {
+      "revision": 2,
+      "changed": 1
+    }
+  },
+  {
+    "connector": "itinerary",
+    "operation": "savetrip",
+    "caller": "view",
+    "input": {
+      "revision": 2,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "title": "Tokyo",
+          "archived": false,
+          "version": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "savetrip",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "title": "Tokyo",
+          "archived": false
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "savetrip",
+    "caller": "agent",
+    "input": {
+      "revision": 2,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "title": "Tokyo",
+          "archived": false
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "saveitem",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "trip": "00000000-0000-4000-8000-000000000001",
+          "title": "Train",
+          "kind": "leg",
+          "status": "planned",
+          "source": "Manual",
+          "from": "Tokyo",
+          "to": "Kyoto",
+          "start": "2027-01-03T12:00:00+09:00",
+          "zone": "Asia/Tokyo",
+          "end": "2027-01-03T14:20:00+09:00",
+          "endZone": "Asia/Tokyo",
+          "code": "",
+          "file": {}
+        }
+      ]
+    },
+    "expect": "accept",
+    "output": {
+      "revision": 2,
+      "changed": 1
+    }
+  },
+  {
+    "connector": "itinerary",
+    "operation": "saveitem",
+    "caller": "view",
+    "input": {
+      "revision": 2,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "trip": "00000000-0000-4000-8000-000000000001",
+          "title": "Train",
+          "kind": "leg",
+          "status": "planned",
+          "source": "Manual",
+          "from": "Tokyo",
+          "to": "Kyoto",
+          "start": "2027-01-03T12:00:00+09:00",
+          "zone": "Asia/Tokyo",
+          "end": "2027-01-03T14:20:00+09:00",
+          "endZone": "Asia/Tokyo",
+          "code": "",
+          "file": {},
+          "version": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "saveitem",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "trip": "00000000-0000-4000-8000-000000000001",
+          "title": "Train",
+          "kind": "leg",
+          "status": "planned",
+          "source": "Manual",
+          "from": "Tokyo",
+          "to": "Kyoto",
+          "start": "2027-01-03T12:00:00+09:00",
+          "zone": "Asia/Tokyo",
+          "end": "2027-01-03T14:20:00+09:00",
+          "endZone": "Asia/Tokyo",
+          "code": "",
+          "file": {}
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "saveitem",
+    "caller": "agent",
+    "input": {
+      "revision": 2,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "trip": "00000000-0000-4000-8000-000000000001",
+          "title": "Train",
+          "kind": "leg",
+          "status": "planned",
+          "source": "Manual",
+          "from": "Tokyo",
+          "to": "Kyoto",
+          "start": "2027-01-03T12:00:00+09:00",
+          "zone": "Asia/Tokyo",
+          "end": "2027-01-03T14:20:00+09:00",
+          "endZone": "Asia/Tokyo",
+          "code": "",
+          "file": {}
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "saveitem",
+    "caller": "view",
+    "input": {
+      "revision": 2,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "trip": "00000000-0000-4000-8000-000000000001",
+          "title": "Train",
+          "kind": "leg",
+          "status": "planned",
+          "source": "Manual",
+          "from": "Tokyo",
+          "to": "Kyoto",
+          "start": "2027-01-03T12:00:00+09:00",
+          "zone": "Asia/Tokyo",
+          "end": "2027-01-03T14:20:00+09:00",
+          "endZone": "Asia/Tokyo",
+          "code": "",
+          "file": {
+            "path": "/denied"
+          }
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "removeitem",
+    "caller": "view",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "revision": 2,
+      "version": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "removeitem",
+    "caller": "widget",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "revision": 2,
+      "version": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "timeline",
+    "caller": "view",
+    "input": {
+      "mode": "timeline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "timeline",
+    "caller": "agent",
+    "input": {
+      "mode": "timeline"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "query": "Tokyo"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "query": "Tokyo",
+      "mode": "timeline"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "review",
+    "caller": "automation",
+    "input": {
+      "query": "Tokyo"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "next",
+    "caller": "widget",
+    "input": {
+      "mode": "next"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "next",
+    "caller": "widget",
+    "input": {
+      "mode": "timeline"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "next",
+    "caller": "widget",
+    "input": {
+      "mode": "next"
+    },
+    "expect": "deny",
+    "output": {
+      "items": [
+        {
+          "code": "SECRET",
+          "route": "HND",
+          "minutes": 20,
+          "start": "",
+          "zone": ""
+        }
+      ],
+      "partial": false,
+      "revision": 1,
+      "message": "",
+      "asOf": "2027-01-01T00:00:00Z"
+    }
+  }
+]
