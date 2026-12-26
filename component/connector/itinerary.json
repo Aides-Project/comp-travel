@@ -1,0 +1,1131 @@
+{
+  "datasets": [
+    {
+      "id": "itinerary",
+      "name": "Travel plans",
+      "version": 1,
+      "collections": [
+        {
+          "id": "trips",
+          "unique": [
+            "id",
+            "title"
+          ],
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "archived": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "archived"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "items",
+          "unique": [
+            "id"
+          ],
+          "references": {
+            "trip": "trips"
+          },
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "trip": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "leg",
+                  "stay",
+                  "booking",
+                  "packing",
+                  "file"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "planned",
+                  "confirmed",
+                  "cancelled",
+                  "packed"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "from": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 80
+              },
+              "to": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 80
+              },
+              "start": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 25
+              },
+              "zone": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 80
+              },
+              "end": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 25
+              },
+              "endZone": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 80
+              },
+              "code": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 80
+              },
+              "file": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "trip",
+              "title",
+              "kind",
+              "status",
+              "source",
+              "from",
+              "to",
+              "start",
+              "zone",
+              "end",
+              "endZone",
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "documents",
+      "type": "documents",
+      "name": "Travel file references"
+    }
+  ],
+  "operations": [
+    {
+      "id": "trips",
+      "name": "List trips",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sort": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "descending": {
+            "type": "boolean"
+          },
+          "filter": {
+            "type": "object"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "minItems": 0,
+            "maxItems": 32
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "script"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "slot": "itinerary",
+        "collection": "trips",
+        "action": "list"
+      }
+    },
+    {
+      "id": "savetrip",
+      "name": "Save one trip",
+      "input": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "archived": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "archived"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "revision",
+          "records"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "revision",
+          "changed"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "create",
+        "update"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "slot": "itinerary",
+        "collection": "trips",
+        "action": "commit"
+      },
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      }
+    },
+    {
+      "id": "items",
+      "name": "List travel items",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sort": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "descending": {
+            "type": "boolean"
+          },
+          "filter": {
+            "type": "object"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "minItems": 0,
+            "maxItems": 32
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "script"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "slot": "itinerary",
+        "collection": "items",
+        "action": "list"
+      }
+    },
+    {
+      "id": "saveitem",
+      "name": "Save one travel item",
+      "input": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "trip": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "leg",
+                    "stay",
+                    "booking",
+                    "packing",
+                    "file"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "planned",
+                    "confirmed",
+                    "cancelled",
+                    "packed"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "endZone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "code": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "file": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "trip",
+                "title",
+                "kind",
+                "status",
+                "source",
+                "from",
+                "to",
+                "start",
+                "zone",
+                "end",
+                "endZone",
+                "code",
+                "file"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "revision",
+          "records"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "revision",
+          "changed"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "create",
+        "update"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "slot": "itinerary",
+        "collection": "items",
+        "action": "commit"
+      },
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      }
+    },
+    {
+      "id": "removeitem",
+      "name": "Remove a travel item",
+      "input": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "revision",
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "revision",
+          "changed"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "delete"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "slot": "itinerary",
+        "collection": "items",
+        "action": "delete"
+      },
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      }
+    },
+    {
+      "id": "timeline",
+      "name": "Check the active travel timeline",
+      "input": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "timeline"
+            ]
+          },
+          "trip": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 36
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 900
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "trip": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 100
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "leg",
+                    "stay",
+                    "booking",
+                    "packing",
+                    "file"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "planned",
+                    "confirmed",
+                    "cancelled",
+                    "packed"
+                  ]
+                },
+                "route": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 170
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "endZone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "departure": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "arrival": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 120
+                },
+                "advisory": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "trip",
+                "kind",
+                "title",
+                "status",
+                "route",
+                "start",
+                "zone",
+                "end",
+                "endZone",
+                "departure",
+                "arrival",
+                "source",
+                "advisory"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 200
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "conflicts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "missing": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "asOf",
+          "revision",
+          "partial",
+          "message",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/itinerary.js",
+        "reads": [
+          "trips",
+          "items"
+        ]
+      }
+    },
+    {
+      "id": "review",
+      "name": "Review one active trip",
+      "aliases": [
+        "整理行程",
+        "核对换乘时间",
+        "查行程冲突"
+      ],
+      "description": "Choose an active trip by title. Check overlaps, transfers, missing details, sources and cancellation status. Local model only. Continue at next on a partial page.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 900
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "trip": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 100
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "leg",
+                    "stay",
+                    "booking",
+                    "packing",
+                    "file"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "planned",
+                    "confirmed",
+                    "cancelled",
+                    "packed"
+                  ]
+                },
+                "route": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 170
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "endZone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "departure": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "arrival": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 120
+                },
+                "advisory": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "trip",
+                "kind",
+                "title",
+                "status",
+                "route",
+                "start",
+                "zone",
+                "end",
+                "endZone",
+                "departure",
+                "arrival",
+                "source",
+                "advisory"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 8
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "conflicts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "missing": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "asOf",
+          "revision",
+          "partial",
+          "message",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/itinerary.js",
+        "reads": [
+          "trips",
+          "items"
+        ]
+      }
+    },
+    {
+      "id": "next",
+      "name": "Check next departure",
+      "input": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "next"
+            ]
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 900
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 170
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "zone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "minutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "route",
+                "start",
+                "zone",
+                "minutes"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "asOf",
+          "revision",
+          "partial",
+          "message",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/itinerary.js",
+        "reads": [
+          "trips",
+          "items"
+        ]
+      }
+    }
+  ]
+}
