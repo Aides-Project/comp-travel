@@ -53,6 +53,8 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/travel-1.0.0.zip dist/travel-1.0.0.zip.sha256
 ~~~
 
+The GTFS test and offline timetable tool require Python 3 with the standard library. An authorized operator can run `python3 scripts/gtfs-slice.py GTFS_DIRECTORY ROUTE_ID STOP_ID YYYYMMDD` against a trusted extracted timetable for review. The tool is excluded from the installation and cannot enable a route.
+
 Set AIDES_COMPONENT_RUNNER to the locally built AidesComponentRunner for the broker test. Use AIDES_TEST_TRAVEL_ARCHIVE with the verified ZIP for EcoN15ArchiveTests. Check paired installation, refusal by older clients, removal and retention in a temporary debug workspace. Preview the native views and widget in en and zh-Hans with test/fixtures/preview.json in normal mode, then empty, error and denied. Dataset v1 is new. Future migrations must copy and validate records with the original IDs and versions, recheck the source revision and keep the old version available until verification succeeds.
 
 ## Contributing
