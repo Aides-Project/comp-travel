@@ -1,0 +1,659 @@
+[
+  {
+    "connector": "itinerary",
+    "operation": "trips",
+    "caller": "view",
+    "input": {
+      "limit": 200
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "trips",
+    "caller": "script",
+    "input": {
+      "limit": 200
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "trips",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "trips",
+    "caller": "view",
+    "input": {
+      "limit": 501
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "items",
+    "caller": "view",
+    "input": {
+      "limit": 200
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "items",
+    "caller": "script",
+    "input": {
+      "limit": 200
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "items",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "items",
+    "caller": "view",
+    "input": {
+      "limit": 501
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "savetrip",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "title": "Tokyo",
+          "archived": false
+        }
+      ]
+    },
+    "expect": "accept",
+    "output": {
+      "revision": 2,
+      "changed": 1
+    }
+  },
+  {
+    "connector": "itinerary",
+    "operation": "savetrip",
+    "caller": "view",
+    "input": {
+      "revision": 2,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "title": "Tokyo",
+          "archived": false,
+          "version": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "savetrip",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "title": "Tokyo",
+          "archived": false
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "savetrip",
+    "caller": "agent",
+    "input": {
+      "revision": 2,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "title": "Tokyo",
+          "archived": false
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "saveitem",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "trip": "00000000-0000-4000-8000-000000000001",
+          "title": "Train",
+          "kind": "leg",
+          "status": "planned",
+          "source": "Manual",
+          "from": "Tokyo",
+          "to": "Kyoto",
+          "start": "2027-01-03T12:00:00+09:00",
+          "zone": "Asia/Tokyo",
+          "end": "2027-01-03T14:20:00+09:00",
+          "endZone": "Asia/Tokyo",
+          "code": "",
+          "file": {}
+        }
+      ]
+    },
+    "expect": "accept",
+    "output": {
+      "revision": 2,
+      "changed": 1
+    }
+  },
+  {
+    "connector": "itinerary",
+    "operation": "saveitem",
+    "caller": "view",
+    "input": {
+      "revision": 2,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "trip": "00000000-0000-4000-8000-000000000001",
+          "title": "Train",
+          "kind": "leg",
+          "status": "planned",
+          "source": "Manual",
+          "from": "Tokyo",
+          "to": "Kyoto",
+          "start": "2027-01-03T12:00:00+09:00",
+          "zone": "Asia/Tokyo",
+          "end": "2027-01-03T14:20:00+09:00",
+          "endZone": "Asia/Tokyo",
+          "code": "",
+          "file": {},
+          "version": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "saveitem",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "trip": "00000000-0000-4000-8000-000000000001",
+          "title": "Train",
+          "kind": "leg",
+          "status": "planned",
+          "source": "Manual",
+          "from": "Tokyo",
+          "to": "Kyoto",
+          "start": "2027-01-03T12:00:00+09:00",
+          "zone": "Asia/Tokyo",
+          "end": "2027-01-03T14:20:00+09:00",
+          "endZone": "Asia/Tokyo",
+          "code": "",
+          "file": {}
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "saveitem",
+    "caller": "agent",
+    "input": {
+      "revision": 2,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "trip": "00000000-0000-4000-8000-000000000001",
+          "title": "Train",
+          "kind": "leg",
+          "status": "planned",
+          "source": "Manual",
+          "from": "Tokyo",
+          "to": "Kyoto",
+          "start": "2027-01-03T12:00:00+09:00",
+          "zone": "Asia/Tokyo",
+          "end": "2027-01-03T14:20:00+09:00",
+          "endZone": "Asia/Tokyo",
+          "code": "",
+          "file": {}
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "saveitem",
+    "caller": "view",
+    "input": {
+      "revision": 2,
+      "records": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "trip": "00000000-0000-4000-8000-000000000001",
+          "title": "Train",
+          "kind": "leg",
+          "status": "planned",
+          "source": "Manual",
+          "from": "Tokyo",
+          "to": "Kyoto",
+          "start": "2027-01-03T12:00:00+09:00",
+          "zone": "Asia/Tokyo",
+          "end": "2027-01-03T14:20:00+09:00",
+          "endZone": "Asia/Tokyo",
+          "code": "",
+          "file": {
+            "path": "/denied"
+          }
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "removeitem",
+    "caller": "view",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "revision": 2,
+      "version": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "removeitem",
+    "caller": "widget",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "revision": 2,
+      "version": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "timeline",
+    "caller": "view",
+    "input": {
+      "mode": "timeline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "timeline",
+    "caller": "agent",
+    "input": {
+      "mode": "timeline"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "query": "Tokyo"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "query": "Tokyo",
+      "mode": "timeline"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "review",
+    "caller": "automation",
+    "input": {
+      "query": "Tokyo"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "next",
+    "caller": "widget",
+    "input": {
+      "mode": "next"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "next",
+    "caller": "widget",
+    "input": {
+      "mode": "timeline"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "itinerary",
+    "operation": "next",
+    "caller": "widget",
+    "input": {
+      "mode": "next"
+    },
+    "expect": "deny",
+    "output": {
+      "items": [
+        {
+          "code": "SECRET",
+          "route": "HND",
+          "minutes": 20,
+          "start": "",
+          "zone": ""
+        }
+      ],
+      "partial": false,
+      "revision": 1,
+      "message": "",
+      "asOf": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "output": {
+      "summary": [
+        {
+          "outcome": "ok",
+          "source": "Contains AeroAPI data © FlightAware LLC 2026",
+          "checkedAt": "2026-12-26T01:00:00Z"
+        }
+      ],
+      "items": [
+        {
+          "flight": "JL123",
+          "airport": "HND",
+          "scheduledOut": "2026-12-26T01:30:00Z",
+          "flightStatus": "Scheduled"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "agent",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "widget",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "automation",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "script",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true,
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true,
+      "booking": "synthetic"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny",
+    "output": {
+      "summary": [
+        {
+          "outcome": "ok",
+          "source": "Contains AeroAPI data © FlightAware LLC 2026",
+          "checkedAt": "2026-12-26T01:00:00Z"
+        }
+      ],
+      "items": [
+        {
+          "flight": "JL123",
+          "airport": "HND",
+          "scheduledOut": "2026-12-26T01:30:00Z",
+          "flightStatus": "Scheduled"
+        },
+        {
+          "flight": "JL123",
+          "airport": "HND",
+          "scheduledOut": "2026-12-26T01:30:00Z",
+          "flightStatus": "Scheduled"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "aeroapi",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "flight": "JL123",
+      "airport": "HND",
+      "day": "2026-12-26",
+      "zone": "Asia/Tokyo",
+      "time": "",
+      "acceptCharge": true
+    },
+    "expect": "deny",
+    "output": {
+      "summary": [
+        {
+          "outcome": "ok",
+          "source": "Contains AeroAPI data © FlightAware LLC 2026",
+          "checkedAt": "2026-12-26T01:00:00Z"
+        }
+      ],
+      "items": [
+        {
+          "flight": "JL123",
+          "airport": "HND",
+          "scheduledOut": "2026-12-26T01:30:00Z",
+          "flightStatus": "Scheduled"
+        }
+      ],
+      "raw": "forbidden"
+    }
+  },
+  {
+    "connector": "gtfs",
+    "operation": "departures",
+    "caller": "view",
+    "input": {
+      "stop": "S",
+      "serviceDay": "20270201",
+      "from": "25:00"
+    },
+    "output": {
+      "summary": [
+        {
+          "source": "MassDOT · MBTA GTFS",
+          "status": "ok",
+          "stop": "S",
+          "route": "R",
+          "day": "20270201",
+          "updates": "fresh",
+          "alerts": "offline"
+        }
+      ],
+      "items": [
+        {
+          "trip": "T",
+          "destination": "Example end",
+          "scheduled": "2027-02-02T01:00:00-05:00",
+          "state": "delayed",
+          "delay": 65
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gtfs",
+    "operation": "departures",
+    "caller": "agent",
+    "input": {
+      "stop": "S",
+      "serviceDay": "20270201",
+      "from": "25:00"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gtfs",
+    "operation": "departures",
+    "caller": "view",
+    "input": {
+      "stop": "S",
+      "serviceDay": "20270201",
+      "from": "25:00",
+      "url": "https://invalid.invalid/"
+    },
+    "expect": "deny"
+  }
+]

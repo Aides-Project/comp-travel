@@ -1,0 +1,75 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.aeroapi.name",
+  "accessibility": "@l10n:aeroapi.privacy",
+  "emptyState": "@l10n:aeroapi.empty",
+  "errorState": "@l10n:aeroapi.error",
+  "state": {"time": "", "acceptCharge": false},
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "status",
+      "name": "@l10n:aeroapi.lookup",
+      "operation": "status",
+      "input": {
+        "flight": "$state.flight",
+        "airport": "$state.airport",
+        "day": "$state.day",
+        "zone": "$state.zone",
+        "time": "$state.time",
+        "acceptCharge": "$state.acceptCharge"
+      }
+    }
+  ],
+  "layout": [
+    {"type": "binding", "title": "@l10n:connector.aeroapi.name"},
+    {"type": "text", "text": "@l10n:aeroapi.eligibility"},
+    {
+      "type": "form",
+      "title": "@l10n:aeroapi.departure",
+      "children": [
+        {"type": "input", "id": "flight", "title": "@l10n:aeroapi.number", "required": true},
+        {"type": "input", "id": "airport", "title": "@l10n:aeroapi.from", "required": true},
+        {"type": "date", "id": "day", "title": "@l10n:aeroapi.day", "required": true},
+        {"type": "input", "id": "zone", "title": "@l10n:aeroapi.zone", "required": true},
+        {"type": "input", "id": "time", "title": "@l10n:aeroapi.time"},
+        {"type": "text", "text": "@l10n:aeroapi.privacy"},
+        {"type": "toggle", "id": "acceptCharge", "title": "@l10n:aeroapi.fee"},
+        {"type": "button", "title": "@l10n:aeroapi.lookup", "action": "status", "visibleWhen": "acceptCharge"}
+      ]
+    },
+    {
+      "type": "result",
+      "action": "status",
+      "itemsKey": "summary",
+      "fields": ["outcome", "source", "checkedAt", "retryAfter"],
+      "columns": {
+        "outcome": {"label": "@l10n:aeroapi.outcome"},
+        "source": {"label": "@l10n:aeroapi.source"},
+        "checkedAt": {"label": "@l10n:aeroapi.checkedAt", "format": "dateTime", "timeZone": "local"},
+        "retryAfter": {"label": "@l10n:aeroapi.retryAfter"}
+      }
+    },
+    {
+      "type": "result",
+      "action": "status",
+      "itemsKey": "items",
+      "fields": ["flight", "airport", "destination", "flightStatus", "cancelled", "diverted", "scheduledOut", "estimatedOut", "actualOut", "scheduledIn", "estimatedIn", "actualIn"],
+      "columns": {
+        "flight": {"label": "@l10n:aeroapi.flight"},
+        "airport": {"label": "@l10n:aeroapi.airport"},
+        "destination": {"label": "@l10n:aeroapi.destination"},
+        "flightStatus": {"label": "@l10n:aeroapi.flightStatus"},
+        "cancelled": {"label": "@l10n:aeroapi.cancelled"},
+        "diverted": {"label": "@l10n:aeroapi.diverted"},
+        "scheduledOut": {"label": "@l10n:aeroapi.scheduledOut", "format": "dateTime", "timeZone": "UTC"},
+        "estimatedOut": {"label": "@l10n:aeroapi.estimatedOut", "format": "dateTime", "timeZone": "UTC"},
+        "actualOut": {"label": "@l10n:aeroapi.actualOut", "format": "dateTime", "timeZone": "UTC"},
+        "scheduledIn": {"label": "@l10n:aeroapi.scheduledIn", "format": "dateTime", "timeZone": "UTC"},
+        "estimatedIn": {"label": "@l10n:aeroapi.estimatedIn", "format": "dateTime", "timeZone": "UTC"},
+        "actualIn": {"label": "@l10n:aeroapi.actualIn", "format": "dateTime", "timeZone": "UTC"}
+      }
+    },
+    {"type": "text", "text": "@l10n:aeroapi.help"}
+  ]
+}

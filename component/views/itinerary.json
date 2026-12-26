@@ -1,0 +1,652 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.itinerary.name",
+  "accessibility": "@l10n:travel.view",
+  "emptyState": "@l10n:travel.empty",
+  "errorState": "@l10n:travel.error",
+  "chat": [
+    {
+      "mode": "entry"
+    }
+  ],
+  "state": {
+    "skipTrips": 0,
+    "skip": 0,
+    "skipTimeline": 0,
+    "new-trip": "",
+    "new-kind": "leg",
+    "new-title": "",
+    "new-status": "planned",
+    "new-source": "Manual",
+    "new-from": "",
+    "new-to": "",
+    "new-start": "",
+    "new-zone": "",
+    "new-end": "",
+    "new-endZone": "",
+    "new-code": "",
+    "new-file": {},
+    "onlyTrip": ""
+  },
+  "dataSources": [
+    {
+      "id": "trips",
+      "name": "@l10n:travel.trips",
+      "operation": "trips",
+      "input": {
+        "limit": 500,
+        "sort": "title",
+        "offset": "$state.skipTrips"
+      }
+    },
+    {
+      "id": "active",
+      "name": "@l10n:travel.active",
+      "operation": "trips",
+      "input": {
+        "filter": {
+          "archived": false
+        },
+        "limit": 500,
+        "sort": "title",
+        "offset": "$state.skipTrips"
+      }
+    },
+    {
+      "id": "items",
+      "name": "@l10n:travel.items",
+      "operation": "items",
+      "input": {
+        "limit": 250,
+        "offset": "$state.skip"
+      }
+    },
+    {
+      "id": "timeline",
+      "name": "@l10n:travel.timeline",
+      "operation": "timeline",
+      "input": {
+        "mode": "timeline",
+        "offset": "$state.skipTimeline",
+        "trip": "$state.onlyTrip"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "savetrip",
+      "operation": "savetrip",
+      "name": "@l10n:travel.create",
+      "input": {
+        "revision": "$data.trips.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "title": "$state.newTrip",
+            "archived": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "edittrip",
+      "operation": "savetrip",
+      "name": "@l10n:travel.save",
+      "input": {
+        "revision": "$data.trips.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "title": "$state.editTrip",
+            "archived": "$state.archived"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saveitem",
+      "operation": "saveitem",
+      "name": "@l10n:travel.add",
+      "input": {
+        "revision": "$data.items.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "trip": "$state.new-trip",
+            "kind": "$state.new-kind",
+            "title": "$state.new-title",
+            "status": "$state.new-status",
+            "source": "$state.new-source",
+            "from": "$state.new-from",
+            "to": "$state.new-to",
+            "start": "$state.new-start",
+            "zone": "$state.new-zone",
+            "end": "$state.new-end",
+            "endZone": "$state.new-endZone",
+            "code": "$state.new-code",
+            "file": "$state.new-file"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edititem",
+      "operation": "saveitem",
+      "name": "@l10n:travel.save",
+      "input": {
+        "revision": "$data.items.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "trip": "$row.trip",
+            "kind": "$row.kind",
+            "title": "$state.edit-title",
+            "status": "$state.edit-status",
+            "source": "$state.edit-source",
+            "from": "$state.edit-from",
+            "to": "$state.edit-to",
+            "start": "$state.edit-start",
+            "zone": "$state.edit-zone",
+            "end": "$state.edit-end",
+            "endZone": "$state.edit-endZone",
+            "code": "$state.edit-code",
+            "file": "$state.edit-file"
+          }
+        ]
+      }
+    },
+    {
+      "id": "removeitem",
+      "operation": "removeitem",
+      "name": "@l10n:travel.remove",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "revision": "$data.items.revision"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:connector.itinerary.name"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:travel.notice"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:travel.newtrip",
+      "children": [
+        {
+          "type": "input",
+          "id": "newTrip",
+          "title": "@l10n:travel.tripTitle",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:travel.create",
+          "action": "savetrip"
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:travel.newitem",
+      "children": [
+        {
+          "type": "picker",
+          "id": "new-trip",
+          "title": "@l10n:travel.trip",
+          "required": true,
+          "source": "active",
+          "fields": [
+            "id",
+            "title"
+          ]
+        },
+        {
+          "type": "picker",
+          "id": "new-kind",
+          "title": "@l10n:travel.kind",
+          "required": true,
+          "options": [
+            "leg",
+            "stay",
+            "booking",
+            "packing",
+            "file"
+          ],
+          "optionLabels": [
+            "@l10n:travel.leg",
+            "@l10n:travel.stay",
+            "@l10n:travel.booking",
+            "@l10n:travel.packing",
+            "@l10n:travel.file"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "new-title",
+          "title": "@l10n:travel.title",
+          "required": true
+        },
+        {
+          "type": "picker",
+          "id": "new-status",
+          "title": "@l10n:travel.status",
+          "required": true,
+          "options": [
+            "planned",
+            "confirmed",
+            "cancelled",
+            "packed"
+          ],
+          "optionLabels": [
+            "@l10n:travel.planned",
+            "@l10n:travel.confirmed",
+            "@l10n:travel.cancelled",
+            "@l10n:travel.packed"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "new-source",
+          "title": "@l10n:travel.source",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "new-from",
+          "title": "@l10n:travel.from",
+          "required": false
+        },
+        {
+          "type": "input",
+          "id": "new-to",
+          "title": "@l10n:travel.to",
+          "required": false
+        },
+        {
+          "type": "text",
+          "text": "@l10n:travel.timeHint"
+        },
+        {
+          "type": "input",
+          "id": "new-start",
+          "title": "@l10n:travel.start",
+          "required": false
+        },
+        {
+          "type": "input",
+          "id": "new-zone",
+          "title": "@l10n:travel.zone",
+          "required": false
+        },
+        {
+          "type": "input",
+          "id": "new-end",
+          "title": "@l10n:travel.end",
+          "required": false
+        },
+        {
+          "type": "input",
+          "id": "new-endZone",
+          "title": "@l10n:travel.endZone",
+          "required": false
+        },
+        {
+          "type": "text",
+          "text": "@l10n:travel.fileHint"
+        },
+        {
+          "type": "input",
+          "id": "new-code",
+          "title": "@l10n:travel.code",
+          "required": false
+        },
+        {
+          "type": "file",
+          "id": "new-file",
+          "title": "@l10n:travel.file",
+          "required": false
+        },
+        {
+          "type": "button",
+          "title": "@l10n:travel.add",
+          "action": "saveitem"
+        }
+      ]
+    },
+    {
+      "type": "picker",
+      "source": "active",
+      "id": "onlyTrip",
+      "title": "@l10n:travel.filter",
+      "fields": [
+        "id",
+        "title"
+      ]
+    },
+    {
+      "type": "text",
+      "source": "timeline",
+      "fields": [
+        "message"
+      ]
+    },
+    {
+      "type": "table",
+      "source": "timeline",
+      "title": "@l10n:travel.timeline",
+      "fields": [
+        "trip",
+        "title",
+        "route",
+        "start",
+        "zone",
+        "advisory",
+        "status",
+        "end",
+        "endZone",
+        "source",
+        "departure",
+        "arrival"
+      ],
+      "columns": {
+        "trip": {
+          "label": "@l10n:travel.trip"
+        },
+        "title": {
+          "label": "@l10n:travel.title"
+        },
+        "route": {
+          "label": "@l10n:travel.route"
+        },
+        "start": {
+          "label": "@l10n:travel.start"
+        },
+        "zone": {
+          "label": "@l10n:travel.zone"
+        },
+        "advisory": {
+          "label": "@l10n:travel.advisory"
+        },
+        "status": {
+          "label": "@l10n:travel.status"
+        },
+        "end": {
+          "label": "@l10n:travel.end",
+          "detail": true
+        },
+        "endZone": {
+          "label": "@l10n:travel.endZone",
+          "detail": true
+        },
+        "source": {
+          "label": "@l10n:travel.source",
+          "detail": true
+        },
+        "departure": {
+          "label": "@l10n:travel.departure",
+          "detail": true
+        },
+        "arrival": {
+          "label": "@l10n:travel.arrival",
+          "detail": true
+        }
+      }
+    },
+    {
+      "type": "table",
+      "source": "trips",
+      "title": "@l10n:travel.trips",
+      "fields": [
+        "title",
+        "archived"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:travel.tripTitle"
+        },
+        "archived": {
+          "label": "@l10n:travel.archived"
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "editTrip",
+          "title": "@l10n:travel.tripTitle",
+          "required": true,
+          "initialField": "title"
+        },
+        {
+          "type": "toggle",
+          "id": "archived",
+          "title": "@l10n:travel.archived",
+          "initialField": "archived"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:travel.save",
+          "action": "edittrip"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "source": "items",
+      "title": "@l10n:travel.items",
+      "fields": [
+        "title",
+        "kind",
+        "status",
+        "start",
+        "from",
+        "to",
+        "source",
+        "trip"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:travel.title"
+        },
+        "kind": {
+          "label": "@l10n:travel.kind"
+        },
+        "status": {
+          "label": "@l10n:travel.status"
+        },
+        "start": {
+          "label": "@l10n:travel.start"
+        },
+        "from": {
+          "label": "@l10n:travel.from",
+          "detail": true
+        },
+        "to": {
+          "label": "@l10n:travel.to",
+          "detail": true
+        },
+        "source": {
+          "label": "@l10n:travel.source",
+          "detail": true
+        },
+        "trip": {
+          "label": "@l10n:travel.trip",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "edit-title",
+          "title": "@l10n:travel.title",
+          "required": true,
+          "initialField": "title"
+        },
+        {
+          "type": "picker",
+          "id": "edit-status",
+          "title": "@l10n:travel.status",
+          "required": true,
+          "options": [
+            "planned",
+            "confirmed",
+            "cancelled",
+            "packed"
+          ],
+          "optionLabels": [
+            "@l10n:travel.planned",
+            "@l10n:travel.confirmed",
+            "@l10n:travel.cancelled",
+            "@l10n:travel.packed"
+          ],
+          "initialField": "status"
+        },
+        {
+          "type": "input",
+          "id": "edit-source",
+          "title": "@l10n:travel.source",
+          "required": true,
+          "initialField": "source"
+        },
+        {
+          "type": "input",
+          "id": "edit-from",
+          "title": "@l10n:travel.from",
+          "required": false,
+          "initialField": "from"
+        },
+        {
+          "type": "input",
+          "id": "edit-to",
+          "title": "@l10n:travel.to",
+          "required": false,
+          "initialField": "to"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:travel.timeHint"
+        },
+        {
+          "type": "input",
+          "id": "edit-start",
+          "title": "@l10n:travel.start",
+          "required": false,
+          "initialField": "start"
+        },
+        {
+          "type": "input",
+          "id": "edit-zone",
+          "title": "@l10n:travel.zone",
+          "required": false,
+          "initialField": "zone"
+        },
+        {
+          "type": "input",
+          "id": "edit-end",
+          "title": "@l10n:travel.end",
+          "required": false,
+          "initialField": "end"
+        },
+        {
+          "type": "input",
+          "id": "edit-endZone",
+          "title": "@l10n:travel.endZone",
+          "required": false,
+          "initialField": "endZone"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:travel.fileHint"
+        },
+        {
+          "type": "input",
+          "id": "edit-code",
+          "title": "@l10n:travel.code",
+          "required": false,
+          "initialField": "code"
+        },
+        {
+          "type": "file",
+          "id": "edit-file",
+          "title": "@l10n:travel.file",
+          "required": false,
+          "initialField": "file"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:travel.save",
+          "action": "edititem"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:travel.editHint"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:travel.remove",
+          "action": "removeitem"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:travel.pages",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "stat",
+              "source": "trips",
+              "fields": [
+                "total"
+              ],
+              "title": "@l10n:travel.tripsTotal"
+            },
+            {
+              "type": "stat",
+              "source": "items",
+              "fields": [
+                "total"
+              ],
+              "title": "@l10n:travel.itemsTotal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:travel.offsetHint"
+        },
+        {
+          "type": "number",
+          "id": "skip",
+          "title": "@l10n:travel.skip",
+          "integer": true,
+          "required": true
+        },
+        {
+          "type": "number",
+          "id": "skipTrips",
+          "title": "@l10n:travel.skipTrips",
+          "integer": true,
+          "required": true
+        },
+        {
+          "type": "number",
+          "id": "skipTimeline",
+          "title": "@l10n:travel.skipTimeline",
+          "integer": true,
+          "required": true
+        }
+      ]
+    }
+  ]
+}

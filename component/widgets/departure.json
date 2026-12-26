@@ -1,0 +1,60 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.departure.name",
+  "size": "medium",
+  "refresh": 300,
+  "target": "itinerary",
+  "accessibility": "@l10n:travel.open",
+  "dataSources": [
+    {
+      "id": "next",
+      "operation": "next",
+      "input": {
+        "mode": "next"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "text",
+      "source": "next",
+      "fields": [
+        "message"
+      ]
+    },
+    {
+      "type": "list",
+      "source": "next",
+      "fields": [
+        "route",
+        "minutes",
+        "start",
+        "zone"
+      ],
+      "columns": {
+        "route": {
+          "label": "@l10n:travel.route"
+        },
+        "minutes": {
+          "label": "@l10n:travel.minutes"
+        },
+        "start": {
+          "label": "@l10n:travel.start"
+        },
+        "zone": {
+          "label": "@l10n:travel.zone"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "title": "@l10n:travel.asOf",
+      "source": "next",
+      "fields": [
+        "asOf"
+      ]
+    }
+  ],
+  "emptyState": "@l10n:travel.noNext",
+  "errorState": "@l10n:travel.error"
+}
