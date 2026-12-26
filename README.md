@@ -39,7 +39,7 @@ Optional Transit departures uses GTFS Schedule and [Realtime](https://gtfs.org/d
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path to cli/index.mts in the [pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Run the same checks separately with the candidate host tools.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision.
 
 ~~~sh
 for step in inspect validate locales test
@@ -48,6 +48,7 @@ do
 done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
 node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/travel-1.0.0.zip dist/travel-1.0.0.zip.sha256

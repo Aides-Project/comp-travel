@@ -39,7 +39,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本，按[英文说明](README.md#development)分别运行固定工具和候选工具，完成契约、打包、验包、隔离安装、旧端拒绝和移除留存验证。用合成数据预览中英文的正常、空、错误和拒绝状态。本次数据结构为首版。后续迁移需复制后校验，保留原 ID 和版本，重新核对源修订。验证成功前保留原版本。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)完成契约、打包、验包、隔离安装、旧端拒绝和移除留存验证。用合成数据预览中英文的正常、空、错误和拒绝状态。本次数据结构为首版。后续迁移需复制后校验，保留原 ID 和版本，重新核对源修订。验证成功前保留原版本。
 
 GTFS 测试和离线时刻表工具另需 Python 3 标准库。获授权的运维人员可对已核对的解压目录运行 `python3 scripts/gtfs-slice.py GTFS_DIRECTORY ROUTE_ID STOP_ID YYYYMMDD`，生成待审时刻表。此工具不进入安装包，也不会自动启用线路。
 
