@@ -55,7 +55,6 @@
   "travel.skipTrips": "跳过的行程数",
   "travel.offsetHint": "修改跳过数量后请刷新。编辑区每页最多显示 250 个项目和 500 个行程，时间线每页最多显示 200 项。",
   "travel.skipTimeline": "跳过的时间线项目数",
-  "travel.partial": "本页之外还有记录",
   "travel.empty": "先创建行程，再添加交通、住宿或行李。",
   "travel.error": "请检查权限并重新载入最新记录。若编辑失败，请先核对日期、UTC 偏移和时区。",
   "travel.noNext": "暂无待出发的旅程。",
@@ -124,5 +123,8 @@
   "gtfs.delay": "延误秒数（负数表示提前）",
   "gtfs.alert": "首条适用公告",
   "gtfs.count": "适用公告数",
-  "gtfs.help": "scheduled 仅有计划，skipped 不停本站，cancelled 已取消，delayed 延误，early 提前，onTime 准点。partial 表示还有班次，请调晚起始时间。出行前请向运营方核对变动与全部公告。"
+  "gtfs.help": "scheduled 仅有计划，skipped 不停本站，cancelled 已取消，delayed 延误，early 提前，onTime 准点。partial 表示还有班次，请调晚起始时间。出行前请向运营方核对变动与全部公告。",
+  "travel.filter": "筛选时间线 · 选择行程后刷新，留空显示全部",
+  "travel.tripsTotal": "行程总数",
+  "travel.itemsTotal": "项目总数"
 }

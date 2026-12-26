@@ -55,7 +55,6 @@
   "travel.skipTrips": "Skip this many trips",
   "travel.offsetHint": "Reload after changing the offsets. The editor shows up to 250 items and 500 trips per page. The timeline shows up to 200 entries.",
   "travel.skipTimeline": "Skip this many timeline entries",
-  "travel.partial": "Additional records outside this page",
   "travel.empty": "Create a trip, then add transport, a stay or a packing item.",
   "travel.error": "Check access and reload the latest records. For a failed edit, check dates, offsets and time zones before trying again.",
   "travel.noNext": "No upcoming departures.",
@@ -124,5 +123,8 @@
   "gtfs.delay": "Delay in seconds (negative means early)",
   "gtfs.alert": "First applicable alert",
   "gtfs.count": "Matching alerts",
-  "gtfs.help": "Scheduled means no verified prediction. Skipped means no boarding here. If the list is partial, move the start time forward. Confirm changes and all alerts with the operator."
+  "gtfs.help": "Scheduled means no verified prediction. Skipped means no boarding here. If the list is partial, move the start time forward. Confirm changes and all alerts with the operator.",
+  "travel.filter": "Filter timeline · choose a trip and reload, or leave blank for all",
+  "travel.tripsTotal": "Total trips",
+  "travel.itemsTotal": "Total items"
 }

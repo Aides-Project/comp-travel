@@ -1,0 +1,124 @@
+{
+  "trips": {
+    "items": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "title": "Tokyo",
+        "archived": false,
+        "version": 1
+      }
+    ],
+    "revision": 3,
+    "total": 1,
+    "partial": false
+  },
+  "active": {
+    "items": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "title": "Tokyo",
+        "archived": false,
+        "version": 1
+      }
+    ],
+    "revision": 3,
+    "total": 1,
+    "partial": false
+  },
+  "items": {
+    "items": [
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "trip": "00000000-0000-4000-8000-000000000001",
+        "title": "Train",
+        "kind": "leg",
+        "status": "planned",
+        "source": "Manual",
+        "from": "Tokyo",
+        "to": "Kyoto",
+        "start": "2027-01-03T12:00:00+09:00",
+        "zone": "Asia/Tokyo",
+        "end": "2027-01-03T14:20:00+09:00",
+        "endZone": "Asia/Tokyo",
+        "code": "",
+        "file": {},
+        "version": 1
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "trip": "00000000-0000-4000-8000-000000000001",
+        "title": "Kyoto",
+        "kind": "stay",
+        "status": "confirmed",
+        "source": "Manual",
+        "from": "",
+        "to": "Station",
+        "start": "2027-01-03",
+        "zone": "",
+        "end": "2027-01-06",
+        "endZone": "",
+        "code": "",
+        "file": {},
+        "version": 1
+      }
+    ],
+    "revision": 3,
+    "total": 2,
+    "partial": false
+  },
+  "timeline": {
+    "asOf": "2027-01-03T02:25:00Z",
+    "revision": 3,
+    "partial": false,
+    "items": [
+      {
+        "trip": "Tokyo",
+        "kind": "leg",
+        "title": "Train",
+        "status": "planned",
+        "route": "Tokyo → Kyoto",
+        "start": "2027-01-03T12:00:00+09:00",
+        "zone": "Asia/Tokyo",
+        "end": "2027-01-03T14:20:00+09:00",
+        "endZone": "Asia/Tokyo",
+        "departure": "2027-01-03T03:00:00.000Z",
+        "arrival": "2027-01-03T05:20:00.000Z",
+        "source": "Manual",
+        "advisory": ""
+      },
+      {
+        "trip": "Tokyo",
+        "kind": "stay",
+        "title": "Kyoto",
+        "status": "confirmed",
+        "route": "Station",
+        "start": "2027-01-03",
+        "zone": "",
+        "end": "2027-01-06",
+        "endZone": "",
+        "departure": "",
+        "arrival": "",
+        "source": "Manual",
+        "advisory": ""
+      }
+    ],
+    "message": "0 overlaps · 0 details missing",
+    "conflicts": 0,
+    "missing": 0,
+    "total": 2
+  },
+  "next": {
+    "asOf": "2027-01-03T02:25:00Z",
+    "revision": 3,
+    "partial": false,
+    "items": [
+      {
+        "route": "Tokyo → Kyoto",
+        "start": "2027-01-03T12:00:00+09:00",
+        "zone": "Asia/Tokyo",
+        "minutes": 35
+      }
+    ],
+    "message": ""
+  }
+}

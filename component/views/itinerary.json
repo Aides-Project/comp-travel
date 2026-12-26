@@ -25,7 +25,8 @@
     "new-end": "",
     "new-endZone": "",
     "new-code": "",
-    "new-file": {}
+    "new-file": {},
+    "onlyTrip": ""
   },
   "dataSources": [
     {
@@ -66,7 +67,8 @@
       "operation": "timeline",
       "input": {
         "mode": "timeline",
-        "offset": "$state.skipTimeline"
+        "offset": "$state.skipTimeline",
+        "trip": "$state.onlyTrip"
       }
     }
   ],
@@ -168,7 +170,8 @@
   ],
   "layout": [
     {
-      "type": "binding"
+      "type": "binding",
+      "title": "@l10n:connector.itinerary.name"
     },
     {
       "type": "text",
@@ -320,6 +323,16 @@
       ]
     },
     {
+      "type": "picker",
+      "source": "active",
+      "id": "onlyTrip",
+      "title": "@l10n:travel.filter",
+      "fields": [
+        "id",
+        "title"
+      ]
+    },
+    {
       "type": "text",
       "source": "timeline",
       "fields": [
@@ -424,14 +437,6 @@
           "action": "edittrip"
         }
       ]
-    },
-    {
-      "type": "text",
-      "source": "trips",
-      "fields": [
-        "partial"
-      ],
-      "title": "@l10n:travel.partial"
     },
     {
       "type": "table",
@@ -592,17 +597,30 @@
       ]
     },
     {
-      "type": "text",
-      "source": "items",
-      "fields": [
-        "partial"
-      ],
-      "title": "@l10n:travel.partial"
-    },
-    {
       "type": "group",
       "title": "@l10n:travel.pages",
       "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "stat",
+              "source": "trips",
+              "fields": [
+                "total"
+              ],
+              "title": "@l10n:travel.tripsTotal"
+            },
+            {
+              "type": "stat",
+              "source": "items",
+              "fields": [
+                "total"
+              ],
+              "title": "@l10n:travel.itemsTotal"
+            }
+          ]
+        },
         {
           "type": "text",
           "text": "@l10n:travel.offsetHint"

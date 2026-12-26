@@ -127,3 +127,14 @@ if (process.env.AIDES_COMPONENT_RUNNER) {
     }
   })
 }
+
+test('selected trip narrows the timeline, cancellations remove overlap alerts, overnight stays stay distinct', () => {
+  const another={id:'second',title:'Second trip',archived:false}
+  const stay={...outward,kind:'stay',title:'Hotel',start:'2027-01-02',end:'2027-01-08',zone:'',endZone:''}
+  const result=run([stay,{...stay,start:'2027-01-07'},outward,{...outward,status:'cancelled'}, {...outward,trip:another.id}],
+    {mode:'timeline',trip:'t'},{trips:[...trips,another],locale:'zh-Hans'})
+  assert.equal(result.total,4)
+  assert.equal(result.conflicts,1)
+  assert.match(result.message,/重叠/)
+  assert.match(result.items.at(-1).advisory,/时间重叠/)
+})
