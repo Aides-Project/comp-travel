@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import gtfs from '../component/connector/gtfs.json' with {type:'json'}
+import gtfs from '../component/connectors/gtfs.json' with {type:'json'}
 import view from '../component/views/gtfs.json' with {type:'json'}
 
 test('GTFS is a manual display-only action with a host-selected route', () => {

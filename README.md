@@ -25,7 +25,7 @@ Organize a trip in an Aides workspace. Save plans by hand even without external 
 
 ## Requirements
 
-Both clients and the workspace host need Aides 0.8.3 or later with ecosystem services v2 and native presentation 4. A paired device needs a connection to its workspace host. Working in the local itinerary requires no internet service. Use **More records** and reload to change the offsets. The editor shows up to 500 trips and 250 items per page. The timeline shows up to 200 records and Chat up to eight. A review scans at most 500 trips and 1,400 matching records. If the scan is incomplete, check individual records before making plans.
+Both clients and the workspace host need Aides 0.8.6 or later with ecosystem services v2 and native presentation 4. A paired device needs a connection to its workspace host. Working in the local itinerary requires no internet service. Use **More records** and reload to change the offsets. The editor shows up to 500 trips and 250 items per page. The timeline shows up to 200 records and Chat up to eight. A review scans at most 500 trips and 1,400 matching records. If the scan is incomplete, check individual records before making plans.
 
 Optional [FlightAware AeroAPI](https://www.flightaware.com/commercial/aeroapi/) status requires a reviewed plan, billing, distribution rights and the flights.read grant. Personal use covers personal or academic derivatives only. Bind a key in Connections after approval. In Flight status choose the operating number, departure airport, date and zone. Add the scheduled time when needed. Confirm the cost of one page before querying. Only the number and UTC search window leave the workspace. No history, alerts or automatic retries. Check charges before retrying after an interruption.
 

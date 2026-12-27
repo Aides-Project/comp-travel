@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 
-const main = runInNewContext(readFileSync(new URL('../component/connector/scripts/itinerary.js', import.meta.url),'utf8') + '\nmain')
+const main = runInNewContext(readFileSync(new URL('../component/connectors/scripts/itinerary.js', import.meta.url),'utf8') + '\nmain')
 const trips = [{id:'t',title:'Tokyo · 东京',archived:false}, {id:'a',title:'Tokyo old',archived:true}]
 const outward = {trip:'t',title:'Outbound',kind:'leg',status:'confirmed',from:'SFO',to:'HND',
   start:'2027-01-01T11:00:00-08:00',end:'2027-01-02T16:00:00+09:00',zone:'America/Los_Angeles',endZone:'Asia/Tokyo',source:'Manual',code:'PRIVATE'}
@@ -64,7 +64,7 @@ test('bounded results do not claim a partial scan is complete', () => {
 
 import page from '../component/views/itinerary.json' with {type:'json'}
 import widget from '../component/widgets/departure.json' with {type:'json'}
-import local from '../component/connector/itinerary.json' with {type:'json'}
+import local from '../component/connectors/itinerary.json' with {type:'json'}
 import {spawnSync} from 'node:child_process'
 
 test('native writes use the observed dataset and row version, no model or automatic mutations', () => {
@@ -110,7 +110,7 @@ test('static translated pages share usable labels and keep sensitive fields out 
 // The portable Node suite never relies on a host binary bundled with the package.
 if (process.env.AIDES_COMPONENT_RUNNER) {
   test('QuickJS projection and broker reads match the Node fixtures',()=>{
-    const source=readFileSync(new URL('../component/connector/scripts/itinerary.js',import.meta.url),'utf8')
+    const source=readFileSync(new URL('../component/connectors/scripts/itinerary.js',import.meta.url),'utf8')
     for(const input of [{mode:'timeline'},{mode:'next'},{query:'Tokyo'}]) {
       const context={now:'2027-01-01T18:50:00Z',locale:'en'}
       const items=[home,outward,rail]

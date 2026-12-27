@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import connector from '../component/connector/aeroapi.json' with { type: 'json' }
+import connector from '../component/connectors/aeroapi.json' with { type: 'json' }
 
 test('AeroAPI permits a single explicit, display-only host action', () => {
   assert.deepEqual(connector.connections, [{ id: 'aeroapi', origin: 'https://aeroapi.flightaware.com' }])

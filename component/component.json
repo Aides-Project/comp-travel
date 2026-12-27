@@ -3,7 +3,7 @@
   "id": "travel",
   "name": "Travel",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Organize itineraries, reservations, travel documents and packing lists.",
   "license": "MIT",
   "keywords": [
@@ -25,17 +25,17 @@
     {
       "id": "itinerary",
       "name": "Local travel plans",
-      "entry": "connector/itinerary.json"
+      "entry": "connectors/itinerary.json"
     },
     {
       "id": "aeroapi",
       "name": "FlightAware AeroAPI",
-      "entry": "connector/aeroapi.json"
+      "entry": "connectors/aeroapi.json"
     },
     {
       "id": "gtfs",
       "name": "Transit schedules and updates",
-      "entry": "connector/gtfs.json"
+      "entry": "connectors/gtfs.json"
     }
   ],
   "skills": [

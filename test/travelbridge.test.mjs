@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 
 const read = path => JSON.parse(readFileSync(new URL('../component/'+path+'.json',import.meta.url)))
-const plan = read('connector/itinerary')
+const plan = read('connectors/itinerary')
 const view = read('views/itinerary')
 
 test('collaboration can only use versioned local itinerary reads and one reviewed write', () => {

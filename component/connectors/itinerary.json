@@ -825,7 +825,7 @@
       ],
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/itinerary.js",
+        "script": "connectors/scripts/itinerary.js",
         "reads": [
           "trips",
           "items"
@@ -1019,7 +1019,7 @@
       ],
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/itinerary.js",
+        "script": "connectors/scripts/itinerary.js",
         "reads": [
           "trips",
           "items"
@@ -1120,7 +1120,7 @@
       ],
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/itinerary.js",
+        "script": "connectors/scripts/itinerary.js",
         "reads": [
           "trips",
           "items"
