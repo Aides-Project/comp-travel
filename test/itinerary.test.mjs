@@ -106,6 +106,30 @@ test('static translated pages share usable labels and keep sensitive fields out 
   assert(!page.layout.some(r=>r.reference))
 })
 
+test('three departure sizes preview the same synthetic leg and countdown in both languages', () => {
+  const {version, variants, sample} = widget.widgetPresentation
+  assert.equal(widget.size, 'medium')
+  assert.equal(version, 1)
+  assert.deepEqual(variants, {small:{maxRows:1}, medium:{maxRows:3}, large:{maxRows:6}})
+  const {next} = JSON.parse(readFileSync(new URL('./fixtures/preview.json', import.meta.url)))
+  const [leg] = next.items
+  const clock = iso => new Intl.DateTimeFormat('en-GB', {
+    timeZone:leg.zone, hour:'2-digit', minute:'2-digit'
+  }).format(new Date(iso))
+  for (const locale of ['en','zh-Hans']) {
+    const translations = JSON.parse(readFileSync(new URL('../component/locales/'+locale+'.json', import.meta.url)))
+    const localize = key => translations[key.slice('@l10n:'.length)]
+    const rows = sample.rows.map(row => [localize(row.title), localize(row.value)])
+    const en = locale === 'en'
+    assert.deepEqual(rows[0], en ? [leg.route, 'In '+leg.minutes+' min'] : ['东京 → 京都', '还有 '+leg.minutes+' 分钟'])
+    const zone = en ? ' JST' : ' 日本时间'
+    assert.deepEqual(rows.slice(1), [
+      [en ? 'Departs' : '出发时间', clock(leg.start)+zone],
+      [translations['travel.asOf'], clock(next.asOf)+zone]
+    ])
+  }
+})
+
 // Run the installed workspace runner explicitly in a disposable local test.
 // The portable Node suite never relies on a host binary bundled with the package.
 if (process.env.AIDES_COMPONENT_RUNNER) {

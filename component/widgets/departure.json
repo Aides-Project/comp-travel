@@ -2,6 +2,36 @@
   "presentationVersion": 4,
   "title": "@l10n:widget.departure.name",
   "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.departure.sample.route",
+          "value": "@l10n:widget.departure.sample.remaining"
+        },
+        {
+          "title": "@l10n:widget.departure.sample.departure",
+          "value": "@l10n:widget.departure.sample.start"
+        },
+        {
+          "title": "@l10n:travel.asOf",
+          "value": "@l10n:widget.departure.sample.checked"
+        }
+      ]
+    }
+  },
   "refresh": 300,
   "target": "itinerary",
   "accessibility": "@l10n:travel.open",

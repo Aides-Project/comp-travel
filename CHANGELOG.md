@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Next departure in three sizes using a sample trip without accessing your itinerary.
+
+### Upgrade
+
+- This source revision uses the new connectors directory and requires Aides 0.8.6 or later on the host and clients. Existing data and permissions stay unchanged.
+
 ## 1.0.0
 
 ### Added
